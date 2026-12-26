@@ -43,7 +43,7 @@ def auth_token():
         if saved_token and auth_endpoint.check_token_is_alive(saved_token):
             return saved_token
 
-    auth_endpoint.get_token(name="qa_automation_user")
+    auth_endpoint.get_token(payload={"name": "qa_automation_user"})
     auth_endpoint.check_that_status_is_200()
     new_token = auth_endpoint.json["token"]
 

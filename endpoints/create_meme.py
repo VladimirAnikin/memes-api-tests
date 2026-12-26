@@ -1,3 +1,4 @@
+import allure
 import requests
 from endpoints.endpoint import Endpoint
 
@@ -5,6 +6,7 @@ from endpoints.endpoint import Endpoint
 class CreateMeme(Endpoint):
     meme_id = None
 
+    @allure.step("Создать новый мем")
     def create_new_meme(self, payload, token):
         headers = {"Authorization": token} if token else {}
         self.response = requests.post(
@@ -14,9 +16,3 @@ class CreateMeme(Endpoint):
             self.json = self.response.json()
             self.meme_id = self.json.get("id")
         return self.response
-
-    def check_meme_data_matches(self, expected_payload):
-        assert self.json["text"] == expected_payload["text"]
-        assert self.json["url"] == expected_payload["url"]
-        assert self.json["tags"] == expected_payload["tags"]
-        assert self.json["info"] == expected_payload["info"]

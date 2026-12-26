@@ -29,3 +29,18 @@ class Endpoint:
         assert self.response.status_code == 404, (
             f"Ожидался статус 404, но получен {self.response.status_code}"
         )
+
+    @allure.step("Проверить, что все данные мема в ответе совпадают с ожидаемыми")
+    def check_meme_data_matches(self, expected_payload):
+        assert self.json["text"] == expected_payload["text"]
+        assert self.json["url"] == expected_payload["url"]
+        assert self.json["tags"] == expected_payload["tags"]
+        assert self.json["info"] == expected_payload["info"]
+
+    @allure.step("Проверить, что ID мема в ответе совпадает с ожидаемым")
+    def check_meme_id_is(self, expected_id):
+        assert str(self.json["id"]) == str(expected_id)
+
+    @allure.step("Проверить, что тело ответа не пустое")
+    def check_response_is_not_empty(self):
+        assert self.json, "Тело ответа пустое"

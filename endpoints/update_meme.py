@@ -1,8 +1,10 @@
+import allure
 import requests
 from endpoints.endpoint import Endpoint
 
 
 class UpdateMeme(Endpoint):
+    @allure.step("Обновить мем по ID")
     def update_meme(self, meme_id, payload, token):
         headers = {"Authorization": token} if token else {}
         self.response = requests.put(
@@ -11,6 +13,3 @@ class UpdateMeme(Endpoint):
         if self.response.status_code == 200:
             self.json = self.response.json()
         return self.response
-
-    def check_updated_text_is(self, expected_text):
-        assert self.json["text"] == expected_text
